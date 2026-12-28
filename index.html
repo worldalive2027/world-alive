@@ -322,39 +322,162 @@ dash2.position.set(0,.12,i);
 globeGroup.add(dash2);
 }
 
-// المباني
-const buildingColors=[
-0xd9c7a6,0xc8d1d2,0xd4b68f,0xb9c7b9,0xe1d8c6
+
+// ===== KOBANI CITY BUILDINGS =====
+
+const buildingColors = [
+  0xd8c6a5,
+  0xc8c4b8,
+  0xe0d5c1,
+  0xb9c5c0,
+  0xd5b99b
 ];
 
-for(let x=-25;x<=25;x+=8){
-for(let z=-25;z<=25;z+=8){
-
-if(Math.abs(x)<6||Math.abs(z)<6)continue;
-
-const h=2+((Math.abs(x*3+z*7)%5));
-
-const geo=new THREE.BoxGeometry(3.2,h,3.2);
-
-const mat=new THREE.MeshStandardMaterial({
-color:buildingColors[Math.abs(x+z)%buildingColors.length]
-});
-
-const b=new THREE.Mesh(geo,mat);
-b.position.set(x,h/2,z);
-b.castShadow=true;
-b.receiveShadow=true;
-globeGroup.add(b);
-
-const roof=new THREE.Mesh(
-new THREE.BoxGeometry(3.3,.18,3.3),
-new THREE.MeshStandardMaterial({color:0x8d6650})
+const wallMaterials = buildingColors.map(
+  color => new THREE.MeshStandardMaterial({color})
 );
 
-roof.position.set(x,h+.08,z);
-globeGroup.add(roof);
+const windowMat = new THREE.MeshStandardMaterial({
+  color: 0x56849a,
+  metalness: 0.25,
+  roughness: 0.25
+});
+
+const doorMat = new THREE.MeshStandardMaterial({
+  color: 0x68452e
+});
+
+const roofMat = new THREE.MeshStandardMaterial({
+  color: 0x9b7058
+});
+
+function addCityBox(w,h,d,x,y,z,mat){
+  const mesh = new THREE.Mesh(
+    new THREE.BoxGeometry(w,h,d),
+    mat
+  );
+  mesh.position.set(x,y,z);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  globeGroup.add(mesh);
+  return mesh;
 }
+
+function createKobaniHouse(x,z,index){
+
+  const w = 3.5 + (index % 3) * .35;
+  const d = 3.4;
+  const h = 3.2 + (index % 3) * .65;
+
+  const wall = wallMaterials[index % wallMaterials.length];
+
+  // المنزل
+  addCityBox(w,h,d,x,h/2,z,wall);
+
+  // السطح
+  addCityBox(w+.15,.2,d+.15,x,h+.1,z,roofMat);
+
+  // النوافذ الأمامية
+  for(const wx of [-.9,.9]){
+    addCityBox(
+      .65,.85,.07,
+      x+wx,1.9,z-d/2-.04,
+      windowMat
+    );
+  }
+
+  // الباب
+  addCityBox(
+    .8,1.7,.09,
+    x, .85,z-d/2-.06,
+    doorMat
+  );
+
+  // النوافذ الجانبية
+  addCityBox(
+    .08,.8,.7,
+    x-w/2-.04,2,z,
+    windowMat
+  );
 }
+
+// أحياء كوباني السكنية
+let houseIndex = 0;
+
+for(let x=-25;x<=25;x+=7){
+  for(let z=-25;z<=25;z+=7){
+
+    // ترك مساحة للشوارع والساحة
+    if(Math.abs(x)<6 || Math.abs(z)<6) continue;
+
+    createKobaniHouse(x,z,houseIndex++);
+  }
+}
+
+// محلات وسط المدينة
+function createShop(x,z,nameColor){
+
+  const shopMat = new THREE.MeshStandardMaterial({
+    color:nameColor
+  });
+
+  // واجهة المحل
+  addCityBox(4,3.3,3.5,x,1.65,z,shopMat);
+
+  // الواجهة الزجاجية
+  addCityBox(
+    2.8,1.5,.08,
+    x,1.55,z-1.79,
+    windowMat
+  );
+
+  // باب المحل
+  addCityBox(
+    .8,1.8,.1,
+    x+1.35,.9,z-1.82,
+    doorMat
+  );
+
+  // مظلة المحل
+  addCityBox(
+    4,.15,.65,
+    x,2.7,z-2,
+    new THREE.MeshStandardMaterial({
+      color:0xb54b39
+    })
+  );
+}
+
+createShop(-11,-9,0xd5c4a4);
+createShop(-11,-16,0xe0c9a8);
+createShop(11,-9,0xc8b99c);
+createShop(11,-16,0xd8c6a5);
+
+// مبنى خدمي في المدينة
+function createPublicBuilding(x,z,color){
+
+  const mat = new THREE.MeshStandardMaterial({color});
+
+  addCityBox(7,4.5,6,x,2.25,z,mat);
+
+  addCityBox(
+    2,1.5,.1,
+    x,2.8,z-3.05,
+    windowMat
+  );
+
+  addCityBox(
+    1.2,2,.12,
+    x,.1+1,z-3.1,
+    doorMat
+  );
+}
+
+createPublicBuilding(-17,15,0xd5c5a9);
+createPublicBuilding(17,15,0xc8c9bd);
+
+// ===== END KOBANI BUILDINGS =====
+
 
 // الأشجار
 const greenMat=new THREE.MeshStandardMaterial({color:0x2d704b});
