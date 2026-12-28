@@ -321,7 +321,27 @@ dash2.rotation.y=Math.PI/2;
 dash2.position.set(0,.12,i);
 globeGroup.add(dash2);
 }
+// أرصفة شوارع كوباني
+const sidewalkMat = new THREE.MeshStandardMaterial({
+  color: 0x9b9b91
+});
 
+function sidewalk(x,z,w,d){
+  const s = new THREE.Mesh(
+    new THREE.BoxGeometry(w,0.16,d),
+    sidewalkMat
+  );
+  s.position.set(x,0.08,z);
+  globeGroup.add(s);
+}
+
+// أرصفة الشارع الأفقي
+sidewalk(0,3.2,70,1.8);
+sidewalk(0,-3.2,70,1.8);
+
+// أرصفة الشارع العمودي
+sidewalk(3.2,0,1.8,70);
+sidewalk(-3.2,0,1.8,70);
 
 // ===== KOBANI CITY BUILDINGS =====
 
