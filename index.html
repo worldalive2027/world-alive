@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -7,94 +8,774 @@
 <title>WORLD ALIVE — THE ORIGIN 3D</title>
 <style>
 :root{--bg:#071426;--panel:#10243b;--panel2:#173451;--gold:#e8bd65;--text:#f4f7fb;--muted:#a9bbce;--line:#29445f;--green:#57c69a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 50% -20%,#183b5b 0,#071426 55%);color:var(--text);font-family:Arial,Tahoma,sans-serif;line-height:1.65}button{font:inherit;cursor:pointer}header{position:sticky;top:0;z-index:20;background:#091a2bea;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-weight:800;letter-spacing:.5px;color:var(--gold)}.brand small{display:block;color:var(--muted);font-size:12px;font-weight:400}.nav{display:flex;gap:7px;flex-wrap:wrap}.nav button,.smallbtn{background:#142d47;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 12px}.nav button.active,.nav button:hover,.smallbtn:hover{border-color:var(--gold);color:var(--gold)}main{max-width:1250px;margin:auto;padding:24px 18px 70px}.page{display:none}.page.active{display:block}.hero{padding:42px 25px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#102b46eF,#0a1a2deF);box-shadow:0 20px 60px #0004}.hero h1{font-size:clamp(28px,5vw,52px);line-height:1.2;margin:0 0 12px;color:var(--gold)}.hero p{max-width:800px;color:var(--muted);font-size:18px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.primary{background:var(--gold);color:#18202a;border:0;border-radius:11px;padding:11px 18px;font-weight:700}.secondary{background:#173451;color:white;border:1px solid #45617c;border-radius:11px;padding:10px 16px}.section-title{color:var(--gold);margin:28px 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}.card{background:linear-gradient(145deg,#132d48,#0d2035);border:1px solid var(--line);border-radius:16px;padding:17px}.card h3{margin:0 0 6px;color:#f4d28d}.muted{color:var(--muted)}.stat{font-size:25px;color:var(--gold);font-weight:800}.world-wrap{background:#091a2b;border:1px solid var(--line);border-radius:18px;overflow:hidden}.world-toolbar{padding:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}#worldCanvas{display:block;width:100%;height:min(65vh,620px);min-height:360px;background:linear-gradient(#7aa6bc 0%,#b5c8c0 52%,#526d5b 53%,#263d35 100%);touch-action:none}.status{margin-right:auto;color:var(--muted);font-size:13px}.notice{border-right:4px solid var(--gold);padding:10px 14px;background:#172e45;border-radius:8px;color:#d9e5ef}.list{padding-right:20px}.list li{margin:7px 0}.pill{display:inline-block;padding:3px 9px;border-radius:20px;background:#21415d;color:#dceaf6;font-size:12px}footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);padding:22px;margin-top:30px;font-size:13px}@media(max-width:650px){header{position:relative}.nav{width:100%}.nav button{flex:1 1 auto;font-size:13px}.hero{padding:28px 18px}main{padding:15px 12px 45px}#worldCanvas{min-height:330px}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 50% -20%,#183b5b 0,#071426 55%);color:var(--text);font-family:Arial,Tahoma,sans-serif;line-height:1.65}
+button{font:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:#091a2bea;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:12px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.5px;color:var(--gold)}
+.brand small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.nav{display:flex;gap:7px;flex-wrap:wrap}
+.nav button,.smallbtn{background:#142d47;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 12px}
+.nav button.active,.nav button:hover,.smallbtn:hover{border-color:var(--gold);color:var(--gold)}
+main{max-width:1250px;margin:auto;padding:24px 18px 70px}
+.page{display:none}
+.page.active{display:block}
+.hero{padding:42px 25px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#102b46ef,#0a1a2def);box-shadow:0 20px 60px #0004}
+.hero h1{font-size:clamp(28px,5vw,52px);line-height:1.2;margin:0 0 12px;color:var(--gold)}
+.hero p{max-width:800px;color:var(--muted);font-size:18px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.primary{background:var(--gold);color:#18202a;border:0;border-radius:11px;padding:11px 18px;font-weight:700}
+.secondary{background:#173451;color:white;border:1px solid #45617c;border-radius:11px;padding:10px 16px}
+.section-title{color:var(--gold);margin:28px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.card{background:linear-gradient(145deg,#132d48,#0d2035);border:1px solid var(--line);border-radius:16px;padding:17px}
+.card h3{margin:0 0 6px;color:#f4d28d}
+.muted{color:var(--muted)}
+.stat{font-size:25px;color:var(--gold);font-weight:800}
+.world-wrap{background:#091a2b;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.world-toolbar{padding:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+#worldCanvas{display:block;width:100%;height:min(65vh,620px);min-height:360px;background:linear-gradient(#7aa6bc 0%,#b5c8c0 52%,#526d5b 53%,#263d35 100%);touch-action:none}
+.status{margin-right:auto;color:var(--muted);font-size:13px}
+.notice{border-right:4px solid var(--gold);padding:10px 14px;background:#172e45;border-radius:8px;color:#d9e5ef}
+.list{padding-right:20px}
+.list li{margin:7px 0}
+.pill{display:inline-block;padding:3px 9px;border-radius:20px;background:#21415d;color:#dceaf6;font-size:12px}
+footer{text-align:center;color:var(--muted);border-top:1px solid var(--line);padding:22px;margin-top:30px;font-size:13px}
+@media(max-width:650px){
+header{position:relative}
+.nav{width:100%}
+.nav button{flex:1 1 auto;font-size:13px}
+.hero{padding:28px 18px}
+main{padding:15px 12px 45px}
+#worldCanvas{min-height:330px}
+}
 </style>
 </head>
 <body>
-<header><div class="brand">WORLD ALIVE <small>THE ORIGIN — عالم حيّ، ذاكرة وأمل</small></div><nav class="nav" aria-label="القائمة الرئيسية"><button class="active" data-page="home">الرئيسية</button><button data-page="world">العالم 3D</button><button data-page="cities">المدن</button><button data-page="government">الإدارة</button><button data-page="economy">الاقتصاد</button><button data-page="missions">المهمات</button><button data-page="history">التاريخ</button><button data-page="memorial">الذاكرة</button><button data-page="settings">الإعدادات</button></nav></header>
+
+<header>
+<div class="brand">WORLD ALIVE
+<small>THE ORIGIN — عالم حيّ، ذاكرة وأمل</small>
+</div>
+<nav class="nav" aria-label="القائمة الرئيسية">
+<button class="active" data-page="home">الرئيسية</button>
+<button data-page="world">العالم 3D</button>
+<button data-page="cities">المدن</button>
+<button data-page="government">الإدارة</button>
+<button data-page="economy">الاقتصاد</button>
+<button data-page="missions">المهمات</button>
+<button data-page="history">التاريخ</button>
+<button data-page="memorial">الذاكرة</button>
+<button data-page="settings">الإعدادات</button>
+</nav>
+</header>
+
 <main>
-<section id="home" class="page active"><div class="hero"><span class="pill">نسخة تجريبية قابلة للتطوير</span><h1>العالم حيّ… والمستقبل نصنعه معاً</h1><p>منصة تفاعلية لاستكشاف المدن السورية وإدارة مشاريع مدنية افتراضية، وفهم التاريخ، وبناء التعاون والتعافي. هنا تبدأ رحلة عالم يضع الإنسان وحماية المدنيين في المقدمة.</p><div class="actions"><button class="primary" onclick="show('world')">ادخل إلى العالم ثلاثي الأبعاد</button><button class="secondary" onclick="show('missions')">استكشف المهمات المدنية</button></div></div><h2 class="section-title">ماذا ستجد في العالم؟</h2><div class="grid"><article class="card"><h3>🌍 عالم ثلاثي الأبعاد</h3><p class="muted">مدينة مصغّرة تضم مباني وطرقاً وحدائق وشخصيات ومركبات مدنية متحركة.</p></article><article class="card"><h3>🏙️ المدن السورية</h3><p class="muted">استكشاف المدن ومعلوماتها ومشاريعها واحتياجاتها المجتمعية.</p></article><article class="card"><h3>🤝 التعاون والتعافي</h3><p class="muted">مهمات افتراضية في التعليم والصحة والمياه وإعادة بناء الخدمات.</p></article><article class="card"><h3>🕊️ ذاكرة إنسانية</h3><p class="muted">توثيق محترم للضحايا والمتضررين دون تمييز أو تمجيد للعنف.</p></article></div></section>
-<section id="world" class="page"><h2 class="section-title">العالم ثلاثي الأبعاد</h2><p class="muted">اسحب داخل المشهد لتدويره. استخدم أزرار التكبير والتصغير وإعادة العرض. إذا لم تتوفر مكتبة العرض ثلاثي الأبعاد، سيظهر مشهد بديل تلقائياً.</p><div class="world-wrap"><div class="world-toolbar"><button class="smallbtn" onclick="zoomWorld(1)">＋ تكبير</button><button class="smallbtn" onclick="zoomWorld(-1)">－ تصغير</button><button class="smallbtn" onclick="resetWorld()">إعادة العرض</button><button class="smallbtn" onclick="toggleMotion()" id="motionBtn">إيقاف الحركة</button><span class="status" id="worldStatus">جارٍ تجهيز العالم…</span></div><canvas id="worldCanvas" aria-label="مشهد المدينة التفاعلي"></canvas></div><div class="notice" style="margin-top:13px">المشهد تجريبي مدني: مبانٍ وحدائق وطرق ومركبات وشخصيات عامة. لا يتضمن محاكاة عمليات قتالية.</div></section>
-<section id="cities" class="page"><h2 class="section-title">المدن السورية</h2><div class="grid" id="cityGrid"></div></section>
-<section id="government" class="page"><h2 class="section-title">الإدارة والخدمات</h2><p class="muted">لوحة إدارة افتراضية للتخطيط المدني وتوزيع الأولويات.</p><div class="grid"><div class="card"><h3>التعليم</h3><div class="stat">الأولوية 1</div><p class="muted">ترميم المدارس ودعم التعلم.</p></div><div class="card"><h3>الصحة</h3><div class="stat">الأولوية 2</div><p class="muted">تحسين الوصول إلى الرعاية الصحية.</p></div><div class="card"><h3>المياه والكهرباء</h3><div class="stat">الأولوية 3</div><p class="muted">استعادة الخدمات الأساسية بشكل عادل.</p></div><div class="card"><h3>البلديات</h3><div class="stat">الأولوية 4</div><p class="muted">النظافة والطرق والمساحات العامة.</p></div></div></section>
-<section id="economy" class="page"><h2 class="section-title">الاقتصاد والمشاريع</h2><div class="grid"><div class="card"><h3>المشاريع الصغيرة</h3><p class="muted">دعم المتاجر والحرف والأعمال المحلية.</p><span class="pill">تنمية محلية</span></div><div class="card"><h3>الزراعة</h3><p class="muted">تحسين الريّ والإنتاج والتسويق الزراعي.</p><span class="pill">أمن غذائي</span></div><div class="card"><h3>البنية التحتية</h3><p class="muted">تطوير الطرق والمياه والطاقة والاتصالات.</p><span class="pill">تعافٍ مستدام</span></div></div></section>
-<section id="missions" class="page"><h2 class="section-title">المهمات المدنية</h2><div class="grid"><div class="card"><h3>مهمة: مدرسة للجميع</h3><p class="muted">خطط لإعادة تأهيل مدرسة وتوفير مستلزمات التعليم.</p><button class="secondary" onclick="completeMission(this)">اختيار المهمة</button></div><div class="card"><h3>مهمة: مياه آمنة</h3><p class="muted">ضع تصوراً لتحسين وصول السكان إلى مياه نظيفة.</p><button class="secondary" onclick="completeMission(this)">اختيار المهمة</button></div><div class="card"><h3>مهمة: حديقة الحي</h3><p class="muted">أنشئ مساحة عامة آمنة ومناسبة للعائلات.</p><button class="secondary" onclick="completeMission(this)">اختيار المهمة</button></div><div class="card"><h3>مهمة: دعم العيادة</h3><p class="muted">حسّن الخدمات الصحية الأساسية في المنطقة.</p><button class="secondary" onclick="completeMission(this)">اختيار المهمة</button></div></div></section>
-<section id="history" class="page"><h2 class="section-title">محطات من التاريخ السوري 2011–2026</h2><p class="notice">عرض تعليمي عام يهدف إلى الفهم والتوثيق الإنساني، وليس إلى التحريض أو تمجيد أي طرف.</p><ul class="list"><li><b>2011:</b> بداية الاحتجاجات والتحولات التي دخلت معها سوريا مرحلة طويلة من الأزمة.</li><li><b>2012–2013:</b> اتساع النزاع وتدهور الأوضاع الإنسانية والنزوح.</li><li><b>2014:</b> أحداث كوباني وما رافقها من نزوح ومعاناة مدنية واستجابة إنسانية واسعة.</li><li><b>2015–2020:</b> استمرار التحديات الإنسانية وتضرر البنية التحتية واحتياجات التعافي.</li><li><b>2021–2026:</b> استمرار الحاجة إلى الاستقرار والخدمات والعودة الآمنة وإعادة بناء المجتمعات.</li></ul></section>
-<section id="memorial" class="page"><h2 class="section-title">ذاكرة ووفاء</h2><div class="hero"><h1 style="font-size:32px">لن ننسى الإنسان</h1><p>مساحة إنسانية لتذكر جميع الضحايا والمدنيين والمتضررين من مختلف المجتمعات والأطراف، بكرامة واحترام. لا مكان للكراهية أو التمييز أو تمجيد العنف.</p><p>يمكن تطوير هذا القسم لاحقاً ليضم شهادات موثّقة، وصوراً بموافقة أصحابها، وسجلاً للجهود الإنسانية ومبادرات السلام والتعافي.</p></div></section>
-<section id="settings" class="page"><h2 class="section-title">الإعدادات</h2><div class="card"><h3>لغة الواجهة</h3><p class="muted">اللغة الحالية: العربية. يمكن إضافة الإنجليزية والكردية واللغات الأخرى في تحديث لاحق.</p><span class="pill">العربية — RTL</span></div><div class="card" style="margin-top:12px"><h3>حول المشروع</h3><p class="muted">WORLD ALIVE — THE ORIGIN 3D مشروع تفاعلي تجريبي للتعليم والتخطيط المدني والذاكرة الإنسانية.</p></div></section>
+
+<section id="home" class="page active">
+<div class="hero">
+<span class="pill">نسخة تجريبية قابلة للتطوير</span>
+<h1>العالم حيّ… والمستقبل نصنعه معاً</h1>
+<p>منصة تفاعلية لاستكشاف المدن السورية وإدارة مشاريع مدنية افتراضية، وفهم التاريخ، وبناء التعاون والتعافي. هنا تبدأ رحلة عالم يضع الإنسان وحماية المدنيين في المقدمة.</p>
+<div class="actions">
+<button class="primary" onclick="show('world')">ادخل إلى العالم ثلاثي الأبعاد</button>
+<button class="secondary" onclick="show('missions')">استكشف المهمات المدنية</button>
+</div>
+</div>
+
+<h2 class="section-title">ماذا ستجد في العالم؟</h2>
+<div class="grid">
+<article class="card"><h3>🌍 عالم ثلاثي الأبعاد</h3><p class="muted">مدينة مصغّرة تضم مباني وطرقاً وحدائق وشخصيات ومركبات مدنية متحركة.</p></article>
+<article class="card"><h3>🏙️ المدن السورية</h3><p class="muted">استكشاف المدن ومعلوماتها ومشاريعها واحتياجاتها المجتمعية.</p></article>
+<article class="card"><h3>🤝 التعاون والتعافي</h3><p class="muted">مهمات افتراضية في التعليم والصحة والمياه وإعادة بناء الخدمات.</p></article>
+<article class="card"><h3>🕊️ ذاكرة إنسانية</h3><p class="muted">توثيق محترم للضحايا والمتضررين دون تمييز أو تمجيد للعنف.</p></article>
+</div>
+</section>
+
+<section id="world" class="page">
+<h2 class="section-title">العالم ثلاثي الأبعاد</h2>
+<p class="muted">اسحب داخل المشهد لتدويره. استخدم أزرار التكبير والتصغير وإعادة العرض.</p>
+<div class="world-wrap">
+<div class="world-toolbar">
+<button class="smallbtn" onclick="zoomWorld(1)">＋ تكبير</button>
+<button class="smallbtn" onclick="zoomWorld(-1)">－ تصغير</button>
+<button class="smallbtn" onclick="resetWorld()">إعادة العرض</button>
+<button class="smallbtn" onclick="toggleMotion()" id="motionBtn">إيقاف الحركة</button>
+<span class="status" id="worldStatus">جارٍ تجهيز العالم…</span>
+</div>
+<canvas id="worldCanvas" aria-label="مشهد المدينة التفاعلي"></canvas>
+</div>
+<div class="notice" style="margin-top:13px">المشهد تجريبي مدني: مبانٍ وحدائق وطرق ومركبات وشخصيات عامة. لا يتضمن محاكاة عمليات قتالية.</div>
+</section>
+
+<section id="cities" class="page">
+<h2 class="section-title">المدن السورية</h2>
+<div class="grid" id="cityGrid"></div>
+</section>
+
+<section id="government" class="page">
+<h2 class="section-title">الإدارة والخدمات</h2>
+<p class="muted">لوحة إدارة افتراضية للتخطيط المدني وتوزيع الأولويات.</p>
+<div class="grid">
+<div class="card"><h3>التعليم</h3><div class="stat">الأولوية 1</div><p class="muted">ترميم المدارس ودعم التعلم.</p></div>
+<div class="card"><h3>الصحة</h3><div class="stat">الأولوية 2</div><p class="muted">تحسين الوصول إلى الرعاية الصحية.</p></div>
+<div class="card"><h3>المياه والكهرباء</h3><div class="stat">الأولوية 3</div><p class="muted">استعادة الخدمات الأساسية بشكل عادل.</p></div>
+<div class="card"><h3>البلديات</h3><div class="stat">الأولوية 4</div><p class="muted">النظافة والطرق والمساحات العامة.</p></div>
+</div>
+</section>
+
+<section id="economy" class="page">
+<h2 class="section-title">الاقتصاد والمشاريع</h2>
+<div class="grid">
+<div class="card"><h3>المشاريع الصغيرة</h3><p class="muted">دعم المتاجر والحرف والأعمال المحلية.</p><span class="pill">تنمية محلية</span></div>
+<div class="card"><h3>الزراعة</h3><p class="muted">تحسين الريّ والإنتاج والتسويق الزراعي.</p><span class="pill">أمن غذائي</span></div>
+<div class="card"><h3>البنية التحتية</h3><p class="muted">تطوير الطرق والمياه والطاقة والاتصالات.</p><span class="pill">تعافٍ مستدام</span></div>
+</div>
+</section>
+
+<section id="missions" class="page">
+<h2 class="section-title">المهمات المدنية</h2>
+<div class="grid">
+<div class="card"><h3>مهمة: مدرسة للجميع</h3><p class="muted">خطط لإعادة تأهيل مدرسة وتوفير مستلزمات التعليم.</p><button class="secondary" onclick="completeMission(this)">اختيار المهمة</button></div>
+<div class="card"><h3>مهمة: مياه آمنة</h3><p class="muted">ضع تصوراً لتحسين وصول السكان إلى مياه نظيفة.</p><button class="secondary" onclick="completeMission(this)">اختيار المهمة</button></div>
+<div class="card"><h3>مهمة: حديقة الحي</h3><p class="muted">أنشئ مساحة عامة آمنة ومناسبة للعائلات.</p><button class="secondary" onclick="completeMission(this)">اختيار المهمة</button></div>
+<div class="card"><h3>مهمة: دعم العيادة</h3><p class="muted">حسّن الخدمات الصحية الأساسية في المنطقة.</p><button class="secondary" onclick="completeMission(this)">اختيار المهمة</button></div>
+</div>
+</section>
+
+<section id="history" class="page">
+<h2 class="section-title">محطات من التاريخ السوري 2011–2026</h2>
+<p class="notice">عرض تعليمي عام يهدف إلى الفهم والتوثيق الإنساني، وليس إلى التحريض أو تمجيد أي طرف.</p>
+<ul class="list">
+<li><b>2011:</b> بداية الاحتجاجات والتحولات التي دخلت معها سوريا مرحلة طويلة من الأزمة.</li>
+<li><b>2012–2013:</b> اتساع النزاع وتدهور الأوضاع الإنسانية والنزوح.</li>
+<li><b>2014:</b> أحداث كوباني وما رافقها من نزوح ومعاناة مدنية واستجابة إنسانية واسعة.</li>
+<li><b>2015–2020:</b> استمرار التحديات الإنسانية وتضرر البنية التحتية واحتياجات التعافي.</li>
+<li><b>2021–2026:</b> استمرار الحاجة إلى الاستقرار والخدمات والعودة الآمنة وإعادة بناء المجتمعات.</li>
+</ul>
+</section>
+
+<section id="memorial" class="page">
+<h2 class="section-title">ذاكرة ووفاء</h2>
+<div class="hero">
+<h1 style="font-size:32px">لن ننسى الإنسان</h1>
+<p>مساحة إنسانية لتذكر جميع الضحايا والمدنيين والمتضررين من مختلف المجتمعات والأطراف، بكرامة واحترام. لا مكان للكراهية أو التمييز أو تمجيد العنف.</p>
+<p>يمكن تطوير هذا القسم لاحقاً ليضم شهادات موثّقة، وصوراً بموافقة أصحابها، وسجلاً للجهود الإنسانية ومبادرات السلام والتعافي.</p>
+</div>
+</section>
+
+<section id="settings" class="page">
+<h2 class="section-title">الإعدادات</h2>
+<div class="card">
+<h3>لغة الواجهة</h3>
+<p class="muted">اللغة الحالية: العربية. يمكن إضافة الإنجليزية والكردية واللغات الأخرى في تحديث لاحق.</p>
+<span class="pill">العربية — RTL</span>
+</div>
+<div class="card" style="margin-top:12px">
+<h3>حول المشروع</h3>
+<p class="muted">WORLD ALIVE — THE ORIGIN 3D مشروع تفاعلي تجريبي للتعليم والتخطيط المدني والذاكرة الإنسانية.</p>
+</div>
+</section>
+
 <footer>WORLD ALIVE — THE ORIGIN 3D · عالم افتراضي من أجل الحياة والتعاون والأمل</footer>
 </main>
+
 <script>
 'use strict';
-const pages = Array.from(document.querySelectorAll('.page'));
-const navButtons = Array.from(document.querySelectorAll('.nav button'));
-function show(pageId){pages.forEach(p=>p.classList.toggle('active',p.id===pageId));navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===pageId));if(pageId==='world'){startWorld();}window.scrollTo({top:0,behavior:'smooth'});}
-window.show = show;
-navButtons.forEach(button=>button.addEventListener('click',()=>show(button.dataset.page)));
-function completeMission(button){button.textContent='تم اختيار المهمة ✓';button.disabled=true;button.style.opacity='.7';}
-const cities=[['دمشق','مركز تاريخي وثقافي وإداري'],['حلب','مدينة ذات إرث صناعي وتجاري عريق'],['حمص','مدينة محورية في وسط سوريا'],['حماة','مدينة على نهر العاصي'],['اللاذقية','مدينة ساحلية وميناء مهم'],['طرطوس','مدينة ساحلية ومجتمعات زراعية'],['الرقة','مدينة على نهر الفرات'],['دير الزور','مدينة الفرات والبادية'],['الحسكة','منطقة زراعية متعددة المجتمعات'],['القامشلي','مدينة ذات تنوع ثقافي'],['كوباني','مدينة ذات ذاكرة وصمود مجتمعي']];
-document.getElementById('cityGrid').innerHTML=cities.map(c=>`<article class="card"><h3>${c[0]}</h3><p class="muted">${c[1]}</p></article>`).join('');
-let scene,camera,renderer,globeGroup,animationId,isRotating=true,dragging=false,lastX=0,lastY=0,zoom=1,threeReady=false,canvas2d=null;
-const canvas=document.getElementById('worldCanvas');const statusEl=document.getElementById('worldStatus');
-async function startWorld(){if(threeReady||animationId||canvas2d)return;statusEl.textContent='جارٍ تحميل المشهد ثلاثي الأبعاد…';try{const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');initThree(THREE);threeReady=true;statusEl.textContent='العالم ثلاثي الأبعاد جاهز';}catch(error){statusEl.textContent='تعذر تحميل 3D؛ تم تشغيل المشهد البديل';startFallback();}}
+
+const pages=Array.from(document.querySelectorAll('.page'));
+const navButtons=Array.from(document.querySelectorAll('.nav button'));
+
+function show(pageId){
+pages.forEach(p=>p.classList.toggle('active',p.id===pageId));
+navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===pageId));
+if(pageId==='world')startWorld();
+window.scrollTo({top:0,behavior:'smooth'});
+}
+window.show=show;
+
+navButtons.forEach(button=>{
+button.addEventListener('click',()=>show(button.dataset.page));
+});
+
+function completeMission(button){
+button.textContent='تم اختيار المهمة ✓';
+button.disabled=true;
+button.style.opacity='.7';
+}
+
+const cities=[
+['دمشق','مركز تاريخي وثقافي وإداري'],
+['حلب','مدينة ذات إرث صناعي وتجاري عريق'],
+['حمص','مدينة محورية في وسط سوريا'],
+['حماة','مدينة على نهر العاصي'],
+['اللاذقية','مدينة ساحلية وميناء مهم'],
+['طرطوس','مدينة ساحلية ومجتمعات زراعية'],
+['الرقة','مدينة على نهر الفرات'],
+['دير الزور','مدينة الفرات والبادية'],
+['الحسكة','منطقة زراعية متعددة المجتمعات'],
+['القامشلي','مدينة ذات تنوع ثقافي'],
+['كوباني','مدينة ذات ذاكرة وصمود مجتمعي']
+];
+
+document.getElementById('cityGrid').innerHTML=cities.map(c=>
+`<article class="card"><h3>${c[0]}</h3><p class="muted">${c[1]}</p></article>`
+).join('');
+
+let scene,camera,renderer,globeGroup;
+let animationId=null;
+let isRotating=true;
+let dragging=false;
+let lastX=0,lastY=0;
+let zoom=1;
+let threeReady=false;
+let canvas2d=null;
+
+const canvas=document.getElementById('worldCanvas');
+const statusEl=document.getElementById('worldStatus');
+
+async function startWorld(){
+if(threeReady||animationId||canvas2d)return;
+
+statusEl.textContent='جارٍ تحميل المشهد ثلاثي الأبعاد…';
+
+try{
+const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+initThree(THREE);
+threeReady=true;
+statusEl.textContent='العالم ثلاثي الأبعاد جاهز';
+}catch(error){
+console.error(error);
+statusEl.textContent='تعذر تحميل 3D؛ تم تشغيل المشهد البديل';
+startFallback();
+}
+}
+
 window.startWorld=startWorld;
-function initThree(THREE){scene=new THREE.Scene();scene.background=new THREE.Color(0x9bbdca);scene.fog=new THREE.Fog(0x9bbdca,35,100);camera=new THREE.PerspectiveCamera(48,1,.1,200);camera.position.set(17,15,22);renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;scene.add(new THREE.HemisphereLight(0xdff3ff,0x40513d,2));const sun=new THREE.DirectionalLight(0xffedc4,2.1);sun.position.set(-12,24,12);sun.castShadow=true;scene.add(sun);globeGroup=new THREE.Group();scene.add(globeGroup);
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(70,70),new THREE.MeshStandardMaterial({color:0x68845e}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;globeGroup.add(ground);
-const roadMat=new THREE.MeshStandardMaterial({color:0x394550}),lineMat=new THREE.MeshStandardMaterial({color:0xe9dba5});function road(x,z,w,d){const m=new THREE.Mesh(new THREE.BoxGeometry(w,.08,d),roadMat);m.position.set(x,.05,z);globeGroup.add(m);}road(0,0,70,4);road(0,0,4,70);for(let i=-30;i<=30;i+=5){const dash=new THREE.Mesh(new THREE.BoxGeometry(.13,.04,1.3),lineMat);dash.position.set(i,.12,0);globeGroup.add(dash);const dash2=dash.clone();dash2.rotation.y=Math.PI/2;dash2.position.set(0,.12,i);globeGroup.add(dash2);}
-const buildingColors=[0xd9c7a6,0xc8d1d2,0xd4b68f,0xb9c7b9,0xe1d8c6];for(let x=-25;x<=25;x+=8){for(let z=-25;z<=25;z+=8){if(Math.abs(x)<6||Math.abs(z)<6)continue;const h=2+((Math.abs(x*3+z*7)%5));const geo=new THREE.BoxGeometry(3.2,h,3.2);const mat=new THREE.MeshStandardMaterial({color:buildingColors[Math.abs(x+z)%buildingColors.length]});const b=new THREE.Mesh(geo,mat);b.position.set(x,h/2,z);b.castShadow=true;b.receiveShadow=true;globeGroup.add(b);const roof=new THREE.Mesh(new THREE.BoxGeometry(3.3,.18,3.3),new THREE.MeshStandardMaterial({color:0x8d6650}));roof.position.set(x,h+.08,z);globeGroup.add(roof);}}
-const greenMat=new THREE.MeshStandardMaterial({color:0x2d704b});for(let i=0;i<24;i++){const x=((i*13)% fifty())-25;const z=((i*19)%50)-25;if(Math.abs(x)<7&&Math.abs(z)<7)continue;const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.13,.18,1,7),new THREE.MeshStandardMaterial({color:0x76513a}));trunk.position.set(x,.5,z);globeGroup.add(trunk);const crown=new THREE.Mesh(new THREE.SphereGeometry(.75,8,7),greenMat);crown.position.set(x,1.55,z);crown.castShadow=true;globeGroup.add(crown);}
-const fountain=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.5,.35,24),new THREE.MeshStandardMaterial({color:0xb5c6cb}));fountain.position.set(10,.2,10);globeGroup.add(fountain);const water=new THREE.Mesh(new THREE.CylinderGeometry(1.8,1.8,.12,24),new THREE.MeshStandardMaterial({color:0x4ba7c5,metalness:.2,roughness:.2}));water.position.set(10,.43,10);globeGroup.add(water);
-const people=[];const personMat=new THREE.MeshStandardMaterial({color:0x263e83});for(let i=0;i<9;i++){const p=new THREE.Mesh(new THREE.CapsuleGeometry(.22,.65,3,6),personMat);p.position.set(-12+i*3,.65,7+(i%3)*1.3);globeGroup.add(p);people.push(p);}
-const resize=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();};new ResizeObserver(resize).observe(canvas);resize();
-canvas.onpointerdown=e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);};canvas.onpointermove=e=>{if(!dragging)return;globeGroup.rotation.y+=(e.clientX-lastX)*.008;globeGroup.rotation.x=Math.max(-.35,Math.min(.35,globeGroup.rotation.x+(e.clientY-lastY)*.004));lastX=e.clientX;lastY=e.clientY;};canvas.onpointerup=()=>dragging=false;canvas.onpointercancel=()=>dragging=false;
-let t=0;function animate(){animationId=requestAnimationFrame(animate);t+=.012;if(isRotating&&!dragging)globeGroup.rotation.y+=.0018;cars.forEach((c,i)=>{c.position.x=-26+((t*3+i*11)%52);});people.forEach((p,i)=>{p.position.z=7+(i%3)*1.3+Math.sin(t*1.5+i)*.5;});camera.position.set(17/zoom,15/zoom,22/zoom);camera.lookAt(0,0,0);renderer.render(scene,camera);}animate();}
-function fifty(){return 50;}
-function startFallback(){if(canvas2d)return;canvas2d=canvas.getContext('2d');if(!canvas2d){statusEl.textContent='المتصفح لا يدعم عرض المشهد';return;}let tick=0;function draw(){if(!canvas2d)return;const ctx=canvas2d,w=canvas.width=canvas.clientWidth*(devicePixelRatio||1),h=canvas.height=canvas.clientHeight*(devicePixelRatio||1);ctx.scale(devicePixelRatio||1,devicePixelRatio||1);const cw=canvas.clientWidth,ch=canvas.clientHeight;ctx.fillStyle='#9bbdca';ctx.fillRect(0,0,cw,ch);ctx.fillStyle='#66815b';ctx.fillRect(0,ch*.53,cw,ch*.47);ctx.fillStyle='#394550';ctx.fillRect(cw*.0,ch*.55,cw,ch*.13);ctx.fillRect(cw*.45,ch*.2,cw*.1,ch*.8);ctx.strokeStyle='#e9dba5';ctx.setLineDash([15,12]);ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,ch*.615);ctx.lineTo(cw,ch*.615);ctx.moveTo(cw*.5,ch*.2);ctx.lineTo(cw*.5,ch);ctx.stroke();ctx.setLineDash([]);for(let i=0;i<18;i++){const x=(i%6)*cw/6+12,y=ch*.22+Math.floor(i/6)*ch*.22;ctx.fillStyle=['#d9c7a6','#c8d1d2','#d4b68f'][i%3];ctx.fillRect(x,y,Math.min(42,cw/10),Math.min(48,ch*.13));ctx.fillStyle='#8d6650';ctx.fillRect(x-2,y-5,Math.min(46,cw/9),6);}for(let i=0;i<8;i++){const x=(i*93+tick*22)%(cw+40)-20;ctx.fillStyle=['#b83f3f','#315e9b','#e2c05b'][i%3];ctx.fillRect(x,ch*.57,28,13);ctx.fillStyle='#dce7ed';ctx.fillRect(x+6,ch*.56,15,6);}ctx.fillStyle='#f8e3b2';ctx.font='bold 17px Arial';ctx.fillText('WORLD ALIVE · المدينة الحيّة',18,30);tick+=isRotating?1:0;requestAnimationFrame(draw);}draw();canvas.onpointerdown=e=>{dragging=true;lastX=e.clientX;};canvas.onpointermove=e=>{if(dragging){tick+=(e.clientX-lastX)*.5;lastX=e.clientX;}};canvas.onpointerup=()=>dragging=false;}
-function zoomWorld(direction){zoom=Math.max(.65,Math.min(1.7,zoom+(direction>0?-.12:.12)));if(!threeReady)statusEl.textContent='يمكنك تدوير المشهد بالسحب';}
-function resetWorld(){zoom=1;if(globeGroup){globeGroup.rotation.set(0,0,0);}statusEl.textContent=threeReady?'تمت إعادة العرض':'المشهد البديل جاهز';}// TOYOTA HILUX 2010 DOUBLE CAB
+
+function initThree(THREE){
+
+scene=new THREE.Scene();
+scene.background=new THREE.Color(0x9bbdca);
+scene.fog=new THREE.Fog(0x9bbdca,35,100);
+
+camera=new THREE.PerspectiveCamera(48,1,.1,200);
+camera.position.set(17,15,22);
+
+renderer=new THREE.WebGLRenderer({
+canvas,
+antialias:true,
+alpha:false
+});
+
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+
+scene.add(new THREE.HemisphereLight(0xdff3ff,0x40513d,2));
+
+const sun=new THREE.DirectionalLight(0xffedc4,2.1);
+sun.position.set(-12,24,12);
+sun.castShadow=true;
+scene.add(sun);
+
+globeGroup=new THREE.Group();
+scene.add(globeGroup);
+
+// الأرض
+const ground=new THREE.Mesh(
+new THREE.PlaneGeometry(70,70),
+new THREE.MeshStandardMaterial({color:0x68845e})
+);
+ground.rotation.x=-Math.PI/2;
+ground.receiveShadow=true;
+globeGroup.add(ground);
+
+// الطرق
+const roadMat=new THREE.MeshStandardMaterial({color:0x394550});
+const lineMat=new THREE.MeshStandardMaterial({color:0xe9dba5});
+
+function road(x,z,w,d){
+const m=new THREE.Mesh(
+new THREE.BoxGeometry(w,.08,d),
+roadMat
+);
+m.position.set(x,.05,z);
+globeGroup.add(m);
+}
+
+road(0,0,70,4);
+road(0,0,4,70);
+
+for(let i=-30;i<=30;i+=5){
+const dash=new THREE.Mesh(
+new THREE.BoxGeometry(.13,.04,1.3),
+lineMat
+);
+dash.position.set(i,.12,0);
+globeGroup.add(dash);
+
+const dash2=dash.clone();
+dash2.rotation.y=Math.PI/2;
+dash2.position.set(0,.12,i);
+globeGroup.add(dash2);
+}
+
+// المباني
+const buildingColors=[
+0xd9c7a6,0xc8d1d2,0xd4b68f,0xb9c7b9,0xe1d8c6
+];
+
+for(let x=-25;x<=25;x+=8){
+for(let z=-25;z<=25;z+=8){
+
+if(Math.abs(x)<6||Math.abs(z)<6)continue;
+
+const h=2+((Math.abs(x*3+z*7)%5));
+
+const geo=new THREE.BoxGeometry(3.2,h,3.2);
+
+const mat=new THREE.MeshStandardMaterial({
+color:buildingColors[Math.abs(x+z)%buildingColors.length]
+});
+
+const b=new THREE.Mesh(geo,mat);
+b.position.set(x,h/2,z);
+b.castShadow=true;
+b.receiveShadow=true;
+globeGroup.add(b);
+
+const roof=new THREE.Mesh(
+new THREE.BoxGeometry(3.3,.18,3.3),
+new THREE.MeshStandardMaterial({color:0x8d6650})
+);
+
+roof.position.set(x,h+.08,z);
+globeGroup.add(roof);
+}
+}
+
+// الأشجار
+const greenMat=new THREE.MeshStandardMaterial({color:0x2d704b});
+
+for(let i=0;i<24;i++){
+
+const x=((i*13)%50)-25;
+const z=((i*19)%50)-25;
+
+if(Math.abs(x)<7&&Math.abs(z)<7)continue;
+
+const trunk=new THREE.Mesh(
+new THREE.CylinderGeometry(.13,.18,1,7),
+new THREE.MeshStandardMaterial({color:0x76513a})
+);
+
+trunk.position.set(x,.5,z);
+globeGroup.add(trunk);
+
+const crown=new THREE.Mesh(
+new THREE.SphereGeometry(.75,8,7),
+greenMat
+);
+
+crown.position.set(x,1.55,z);
+crown.castShadow=true;
+globeGroup.add(crown);
+}
+
+// النافورة
+const fountain=new THREE.Mesh(
+new THREE.CylinderGeometry(2.2,2.5,.35,24),
+new THREE.MeshStandardMaterial({color:0xb5c6cb})
+);
+
+fountain.position.set(10,.2,10);
+globeGroup.add(fountain);
+
+const water=new THREE.Mesh(
+new THREE.CylinderGeometry(1.8,1.8,.12,24),
+new THREE.MeshStandardMaterial({
+color:0x4ba7c5,
+metalness:.2,
+roughness:.2
+})
+);
+
+water.position.set(10,.43,10);
+globeGroup.add(water);
+
+// الشخصيات
+const people=[];
+const personMat=new THREE.MeshStandardMaterial({color:0x263e83});
+
+for(let i=0;i<9;i++){
+const p=new THREE.Mesh(
+new THREE.CapsuleGeometry(.22,.65,3,6),
+personMat
+);
+p.position.set(-12+i*3,.65,7+(i%3)*1.3);
+globeGroup.add(p);
+people.push(p);
+}
+
+// السيارات
 const cars=[];
+
+function createHilux(){
 
 const hilux=new THREE.Group();
 
-const white=new THREE.MeshStandardMaterial({color:0xffffff});
-const glass=new THREE.MeshStandardMaterial({color:0x79aabd});
-const black=new THREE.MeshStandardMaterial({color:0x202020});
+const white=new THREE.MeshStandardMaterial({
+color:0xffffff,
+roughness:.55
+});
+
+const glass=new THREE.MeshStandardMaterial({
+color:0x477b96,
+metalness:.2,
+roughness:.25
+});
+
+const black=new THREE.MeshStandardMaterial({
+color:0x202020
+});
+
+const silver=new THREE.MeshStandardMaterial({
+color:0x999fa5,
+metalness:.7,
+roughness:.3
+});
+
+const red=new THREE.MeshStandardMaterial({
+color:0xc52c24
+});
+
+const light=new THREE.MeshStandardMaterial({
+color:0xfff0b0,
+emissive:0x554400
+});
 
 function part(w,h,d,x,y,z,mat){
-  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
-  m.position.set(x,y,z);
-  hilux.add(m);
+const m=new THREE.Mesh(
+new THREE.BoxGeometry(w,h,d),
+mat
+);
+m.position.set(x,y,z);
+m.castShadow=true;
+m.receiveShadow=true;
+hilux.add(m);
+return m;
 }
 
-// الجسم
-part(1.5,.4,3,0,.65,0,white);
+// الهيكل الرئيسي
+part(1.5,.42,3.2,0,.68,0,white);
 
-// المقصورة
-part(1.4,.85,1.4,0,1.2,-.4,white);
-part(1.25,.55,1.1,0,1.25,-.4,glass);
+// المقصورة غمارتين
+part(1.43,.95,1.65,0,1.25,-.48,white);
 
-// صندوق التحميل
-part(1.3,.12,1.2,0,.9,1,black);
-part(.1,.4,1.2,-.7,1.1,1,white);
-part(.1,.4,1.2,.7,1.1,1,white);
+// الزجاج الأمامي والخلفي
+part(1.22,.55,.06,0,1.35,-1.31,glass);
+part(1.22,.48,.06,0,1.35,.35,glass);
+
+// زجاج الأبواب الجانبية
+for(const x of [-.725,.725]){
+part(.035,.48,.85,x,1.35,-.52,glass);
+part(.035,.48,.48,x,1.35,.05,glass);
+}
+
+// صندوق التحميل الخلفي
+part(1.35,.12,1.25,0,.94,1.05,black);
+part(.1,.42,1.25,-.7,1.16,1.05,white);
+part(.1,.42,1.25,.7,1.16,1.05,white);
+part(1.3,.38,.1,0,1.14,1.65,white);
+
+// المصدات
+part(1.55,.16,.15,0,.48,-1.62,black);
+part(1.55,.16,.15,0,.48,1.62,black);
+
+// المصابيح
+part(.25,.18,.06,-.53,.78,-1.63,light);
+part(.25,.18,.06,.53,.78,-1.63,light);
+
+// المصابيح الخلفية
+part(.15,.24,.06,-.58,.78,1.63,red);
+part(.15,.24,.06,.58,.78,1.63,red);
 
 // العجلات الأربع
 for(const x of [-.8,.8]){
-  for(const z of [-1,1]){
-    const wheel=new THREE.Mesh(
-      new THREE.CylinderGeometry(.35,.35,.2,20),
-      black
-    );
-    wheel.rotation.z=Math.PI/2;
-    wheel.position.set(x,.4,z);
-    hilux.add(wheel);
-  }
+for(const z of [-1.05,1.05]){
+
+const wheel=new THREE.Mesh(
+new THREE.CylinderGeometry(.35,.35,.22,24),
+black
+);
+
+wheel.rotation.z=Math.PI/2;
+wheel.position.set(x,.42,z);
+wheel.castShadow=true;
+hilux.add(wheel);
+
+const hub=new THREE.Mesh(
+new THREE.CylinderGeometry(.16,.16,.24,16),
+silver
+);
+
+hub.rotation.z=Math.PI/2;
+hub.position.set(x,.42,z);
+hilux.add(hub);
+}
 }
 
 hilux.position.set(-20,.08,1.1);
 globeGroup.add(hilux);
 cars.push(hilux);
-function toggleMotion(){isRotating=!isRotating;document.getElementById('motionBtn').textContent=isRotating?'إيقاف الحركة':'تشغيل الحركة';}
-window.zoomWorld=zoomWorld;window.resetWorld=resetWorld;window.toggleMotion=toggleMotion;
+}
+
+// إنشاء الهايلوكس
+createHilux();
+
+// سيارات إضافية
+const carColors=[
+0xb83f3f,
+0x315e9b,
+0xe2c05b,
+0xe7e7e7
+];
+
+const carMaterials=carColors.map(
+c=>new THREE.MeshStandardMaterial({color:c})
+);
+
+for(let i=0;i<4;i++){
+
+const g=new THREE.Group();
+
+const body=new THREE.Mesh(
+new THREE.BoxGeometry(1.5,.55,2.5),
+carMaterials[i]
+);
+
+body.position.y=.55;
+g.add(body);
+
+const top=new THREE.Mesh(
+new THREE.BoxGeometry(1.1,.45,1.2),
+new THREE.MeshStandardMaterial({color:0x9db7c5})
+);
+
+top.position.set(0,1,0);
+g.add(top);
+
+g.position.set(-25+i*11,.08,-1.1);
+globeGroup.add(g);
+cars.push(g);
+}
+
+// تغيير حجم المشهد
+const resize=()=>{
+const w=canvas.clientWidth;
+const h=canvas.clientHeight;
+renderer.setSize(w,h,false);
+camera.aspect=w/h;
+camera.updateProjectionMatrix();
+};
+
+if(window.ResizeObserver){
+new ResizeObserver(resize).observe(canvas);
+}else{
+window.addEventListener('resize',resize);
+}
+
+resize();
+
+// تدوير المشهد بالسحب
+canvas.onpointerdown=e=>{
+dragging=true;
+lastX=e.clientX;
+lastY=e.clientY;
+canvas.setPointerCapture(e.pointerId);
+};
+
+canvas.onpointermove=e=>{
+if(!dragging)return;
+
+globeGroup.rotation.y+=(e.clientX-lastX)*.008;
+
+globeGroup.rotation.x=Math.max(
+-.35,
+Math.min(.35,globeGroup.rotation.x+(e.clientY-lastY)*.004)
+);
+
+lastX=e.clientX;
+lastY=e.clientY;
+};
+
+canvas.onpointerup=()=>dragging=false;
+canvas.onpointercancel=()=>dragging=false;
+
+// الحركة
+let t=0;
+
+function animate(){
+
+animationId=requestAnimationFrame(animate);
+t+=.012;
+
+if(isRotating&&!dragging){
+globeGroup.rotation.y+=.0018;
+}
+
+cars.forEach((c,i)=>{
+c.position.x=-26+((t*3+i*11)%52);
+});
+
+people.forEach((p,i)=>{
+p.position.z=7+(i%3)*1.3+Math.sin(t*1.5+i)*.5;
+});
+
+camera.position.set(17/zoom,15/zoom,22/zoom);
+camera.lookAt(0,0,0);
+
+renderer.render(scene,camera);
+}
+
+animate();
+}
+
+// المشهد البديل
+function startFallback(){
+
+if(canvas2d)return;
+
+canvas2d=canvas.getContext('2d');
+
+if(!canvas2d){
+statusEl.textContent='المتصفح لا يدعم عرض المشهد';
+return;
+}
+
+let tick=0;
+
+function draw(){
+
+if(!canvas2d)return;
+
+const ctx=canvas2d;
+const dpr=devicePixelRatio||1;
+const w=canvas.width=canvas.clientWidth*dpr;
+const h=canvas.height=canvas.clientHeight*dpr;
+
+ctx.setTransform(dpr,0,0,dpr,0,0);
+
+const cw=canvas.clientWidth;
+const ch=canvas.clientHeight;
+
+ctx.fillStyle='#9bbdca';
+ctx.fillRect(0,0,cw,ch);
+
+ctx.fillStyle='#66815b';
+ctx.fillRect(0,ch*.53,cw,ch*.47);
+
+ctx.fillStyle='#394550';
+ctx.fillRect(0,ch*.55,cw,ch*.13);
+ctx.fillRect(cw*.45,ch*.2,cw*.1,ch*.8);
+
+ctx.strokeStyle='#e9dba5';
+ctx.setLineDash([15,12]);
+ctx.lineWidth=3;
+ctx.beginPath();
+ctx.moveTo(0,ch*.615);
+ctx.lineTo(cw,ch*.615);
+ctx.moveTo(cw*.5,ch*.2);
+ctx.lineTo(cw*.5,ch);
+ctx.stroke();
+ctx.setLineDash([]);
+
+for(let i=0;i<18;i++){
+const x=(i%6)*cw/6+12;
+const y=ch*.22+Math.floor(i/6)*ch*.22;
+
+ctx.fillStyle=['#d9c7a6','#c8d1d2','#d4b68f'][i%3];
+ctx.fillRect(x,y,Math.min(42,cw/10),Math.min(48,ch*.13));
+
+ctx.fillStyle='#8d6650';
+ctx.fillRect(x-2,y-5,Math.min(46,cw/9),6);
+}
+
+for(let i=0;i<8;i++){
+const x=(i*93+tick*22)%(cw+40)-20;
+
+ctx.fillStyle=i===0?'#ffffff':['#b83f3f','#315e9b','#e2c05b'][i%3];
+ctx.fillRect(x,ch*.57,28,13);
+
+ctx.fillStyle='#dce7ed';
+ctx.fillRect(x+6,ch*.56,15,6);
+}
+
+ctx.fillStyle='#f8e3b2';
+ctx.font='bold 17px Arial';
+ctx.fillText('WORLD ALIVE · المدينة الحيّة',18,30);
+
+tick+=isRotating?1:0;
+
+requestAnimationFrame(draw);
+}
+
+draw();
+
+canvas.onpointerdown=e=>{
+dragging=true;
+lastX=e.clientX;
+};
+
+canvas.onpointermove=e=>{
+if(dragging){
+tick+=(e.clientX-lastX)*.5;
+lastX=e.clientX;
+}
+};
+
+canvas.onpointerup=()=>dragging=false;
+canvas.onpointercancel=()=>dragging=false;
+}
+
+// التكبير والتصغير
+function zoomWorld(direction){
+
+zoom=Math.max(
+.65,
+Math.min(1.7,zoom+(direction>0?.12:-.12))
+);
+
+statusEl.textContent='تم تعديل مستوى التكبير';
+}
+
+// إعادة العرض
+function resetWorld(){
+
+zoom=1;
+
+if(globeGroup){
+globeGroup.rotation.set(0,0,0);
+}
+
+statusEl.textContent=threeReady?'تمت إعادة العرض':'المشهد البديل جاهز';
+}
+
+// تشغيل وإيقاف الحركة
+function toggleMotion(){
+
+isRotating=!isRotating;
+
+document.getElementById('motionBtn').textContent=
+isRotating?'إيقاف الحركة':'تشغيل الحركة';
+}
+
+window.zoomWorld=zoomWorld;
+window.resetWorld=resetWorld;
+window.toggleMotion=toggleMotion;
+
 </script>
-</body></html>
+</body>
+</html>
