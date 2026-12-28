@@ -342,7 +342,43 @@ sidewalk(0,-3.2,70,1.8);
 // أرصفة الشارع العمودي
 sidewalk(3.2,0,1.8,70);
 sidewalk(-3.2,0,1.8,70);
+// أعمدة إنارة شوارع كوباني
+const poleMat = new THREE.MeshStandardMaterial({color:0x303943});
+const lampMat = new THREE.MeshStandardMaterial({
+  color:0xffe6a3,
+  emissive:0xffc45c,
+  emissiveIntensity:1.5
+});
 
+function streetLamp(x,z){
+  const pole = new THREE.Mesh(
+    new THREE.CylinderGeometry(.07,.1,3,8),
+    poleMat
+  );
+  pole.position.set(x,1.5,z);
+  globeGroup.add(pole);
+
+  const arm = new THREE.Mesh(
+    new THREE.BoxGeometry(.8,.08,.08),
+    poleMat
+  );
+  arm.position.set(x+.35,2.9,z);
+  globeGroup.add(arm);
+
+  const bulb = new THREE.Mesh(
+    new THREE.SphereGeometry(.18,12,8),
+    lampMat
+  );
+  bulb.position.set(x+.7,2.8,z);
+  globeGroup.add(bulb);
+}
+
+streetLamp(-8,5);
+streetLamp(8,5);
+streetLamp(-8,-5);
+streetLamp(8,-5);
+streetLamp(-20,5);
+streetLamp(20,-5);
 // ===== KOBANI CITY BUILDINGS =====
 
 const buildingColors = [
